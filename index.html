@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Twoja Strona</title>
+    <!-- Add Font Awesome CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha512-9usAa10IRO0HhonpyAIVpjrylPvoDwiPUiKdWk5t3PyolY1cOd4DSE0Ga+ri4AuTroPR5aQvXU9xC6qOPnzFeg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+    <style>
+        /* Basic Reset & Body Style */
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-padding-top: 70px; /* Adjust based on final nav height */
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Navigation */
+        nav {
+            background-color: #333;
+            color: #fff;
+            padding: 10px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            width: 100%;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 50px;
+        }
+
+        .logo a {
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .logo a img {
+            height: 50px;
+            width: auto;
+            display: block;
+        }
+
+        .nav-menu {
+            list-style: none;
+            display: flex;
+            align-items: center;
+        }
+
+        .nav-menu li {
+            margin: 0 15px;
+        }
+
+        .nav-menu li a {
+            color: #fff;
+            text-decoration: none;
+            font-weight: bold;
+            text-transform: uppercase;
+            padding: 10px;
+            display: block; /* Improves touch target size */
+        }
+
+        .nav-menu li a:hover {
+            color: #ddd;
+        }
+
+        .social-icons {
+            display: flex;
+            align-items: center;
+        }
+
+        .social-icons a {
+            color: #fff;
+            text-decoration: none;
+            margin: 0 8px;
+            font-size: 1.3em;
+            transition: color 0.3s ease;
+            padding: 10px; /* Improves touch target size */
+        }
+
+        .social-icons a:hover {
+            color: #ddd;
+        }
+
+        .hamburger {
+            display: none; /* Hidden on desktop */
+            font-size: 1.5em;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        /* Mobile Styles */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-wrap: wrap;
+                position: relative;
+            }
+
+            .hamburger {
+                display: block; /* Show hamburger on mobile */
+            }
+
+            .nav-menu {
+                display: none; /* Hidden by default on mobile */
+                flex-direction: column;
+                width: 100%;
+                background-color: #333;
+                position: absolute;
+                top: 60px; /* Adjust based on nav height */
+                left: 0;
+                padding: 10px 0;
+            }
+
+            .nav-menu.active {
+                display: flex; /* Show when active */
+            }
+
+            .nav-menu li {
+                margin: 10px 0;
+                text-align: center;
+            }
+
+            .nav-menu li a {
+                padding: 15px;
+                font-size: 1.1em; /* Larger text for touch */
+            }
+
+            .social-icons {
+                margin-left: auto; /* Push to the right of logo */
+            }
+        }
+
+        /* Section Styling */
+        section {
+            padding: 40px 20px;
+            border-bottom: 1px solid #eee;
+        }
+        section:last-child { border-bottom: none; }
+        h2 { text-align: center; margin-bottom: 40px; font-size: 2em; text-transform: uppercase; }
+
+        /* --- Section Specific Layouts --- */
+        .two-col-container { display: flex; flex-wrap: wrap; gap: 30px; align-items: center; }
+        .two-col-container > div { flex: 1; min-width: 300px; }
+        .image-placeholder { width: 100%; height: 300px; background-color: #ccc; display: flex; align-items: center; justify-content: center; color: #555; font-size: 1.2em; text-align: center; }
+        .image-col img { max-width: 100%; height: auto; display: block; margin: 0 auto; }
+
+        .text-box p {
+            text-align: justify;
+            -webkit-hyphens: auto;
+            -moz-hyphens: auto;
+            hyphens: auto;
+        }
+
+        .spektakle-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .spektakl-item {
+            border: 1px solid #eee;
+            padding: 15px;
+        }
+        .spektakl-item img { max-width: 100%; height: 200px; object-fit: cover; display: block; margin: 0 auto 15px auto; }
+
+        .spektakl-title {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 10px;
+            font-size: 1.1em;
+        }
+
+        .spektakl-description {
+            text-align: left;
+            -webkit-hyphens: auto;
+            -moz-hyphens: auto;
+            hyphens: auto;
+        }
+
+        .kontakt-container { max-width: 800px; margin: 0 auto; text-align: center; }
+        .address-info { margin-top: 20px; }
+        .address-info p {
+            font-size: 1.1em;
+            line-height: 1.8;
+            text-align: center;
+        }
+    </style>
+
+<!-- MailerLite Universal -->
+<script>
+    (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+    .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+    n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+    (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+    ml('account', '1626099');
+</script>
+<!-- End MailerLite Universal -->
+
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">
+                <a href="#">
+                    <img src="assets/images/Logo3Arts-new.png" alt="Logo 3Arts">
+                </a>
+            </div>
+            
+            <!-- Hamburger Menu Icon -->
+            <div class="hamburger" aria-label="Toggle navigation">
+                <i class="fas fa-bars"></i>
+            </div>
+
+            <!-- Navigation Menu -->
+            <ul class="nav-menu">
+                <li><a href="#aktualnosci">AKTUALNOŚCI</a></li>
+                <li><a href="#spektakle">SPEKTAKLE</a></li>
+                <li><a href="#o-nas">O NAS</a></li>
+                <li><a href="#kontakt">KONTAKT</a></li>
+            </ul>
+
+            <div class="social-icons">
+                <a href="https://www.facebook.com/profile.php?id=100054444042954" target="_blank" rel="noopener noreferrer" aria-label="Facebook">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="https://www.instagram.com/teatr3arts?utm_source=ig_web_button_share_sheet&igsh=ZDNlZDc0MzIxNw==" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
+                    <i class="fab fa-instagram"></i>
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- AKTUALNOŚCI Section -->
+    <section id="aktualnosci">
+        <div class="container">
+            <h2>AKTUALNOŚCI</h2>
+            <div class="two-col-container">
+                <div class="image-col">
+                    <img src="assets/images/Base01.jpg" alt="Zdjęcie aktualności">
+                </div>
+                <div class="text-col text-box">
+                    <p>
+<b>Interes Życia</b> <br>
+Po wyprzedaniu się poprzedniego pokazu organizujemy kolejny.
+<br>
+Komedia pełna zabawnych sytuacji, wartkich dialogów, nieoczywistych interakcji i niespodziewanych zwrotów akcji. Bohaterowie gubią się w świecie nieporozumień i fałszywych wyobrażeń.
+Ale nie samym śmiechem człowiek, żyje; to uniwersalna przypowieść o ludzkich pragnieniach, lękach i oczekiwaniach. Do śmiechu i do przemyślenia.
+Poznamy:
+<ul>
+  <li><b>Karola</b> - młodego, pracowitego przedsiębiorcę, dla którego ten dzień będzie prawdziwym przejazdem kolejką śmierci.</li>
+  <li><b>Anię</b> - asystentkę i wbrew insynuacjom tylko asystentkę Karola. No może jeszcze przyjaciółkę żony Karola, czyli Basi. Rozdartą między miłością do Van Gogha a pasją do aut sportowych.</li>
+  <li><b>Basię</b> - jak już wspomnieliśmy wcześniej żonę Karola - szaloną menadżerkę i mecenaskę sztuki, która na ogniu wydarzeń będzie chciała upiec własną pieczeń.</li>
+  <li><b>Waldka</b> - wszechwiedzącego przyjaciela wszystkich poza Torusem, który to wszystko rozpęta.</li>
+  <li><b>Torusa</b> - rekina biznesu, który nie przepuści okazji, żeby zarobić kolejne 2% prowizji.</li>
+</ul>
+<br>Najbliższy pokaz: 4 października 2026r, godz. 18: <a href="https://bkb.pl/216516-a58a0"  target="_blank">Bilety</a>
+</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- NASZE SPEKTAKLE Section -->
+    <section id="spektakle">
+        <div class="container">
+            <h2>NASZE SPEKTAKLE</h2>
+            <div class="spektakle-grid">
+                <div class="spektakl-item">
+                    <img src="assets/images/spec01.jpg" alt="Opis spektaklu 1">
+                    <p class="spektakl-title">Altyn Khoki</p>
+                    <p class="spektakl-description">Tajemniczy portal do innej rzeczywistości staje się łącznikiem między pokoleniami. Ta jednoaktówka nie jest jest jednak żadnym science-fiction ani fantasy. Wszystko dzieje się realnie tu i teraz. „Nieszkodliwe” kłamstwo staje się impulsem do poddania próbie relacji między Barbarą - starszą, zamkniętą w swoim świecie kobietą a jej wnuczką Anią. Nieocenioną rolę odgrywa w tym wszystkim Kacper, chłopak Ani, który przez swoją „straszną” wścibskość uruchamia nieoczekiwany łańcuch wydarzeń. Czy bohaterom uda znaleźć się wspólny język i zrozumienie?
+<br>Scenariusz i reżyseria: Romain Włodkowski<br>
+Tekst nagrodzony na konkursie dramaturgicznym na scenariusz teatralny Miasto Równości, Gdańsk 2023
+</p>
+                </div>
+                <div class="spektakl-item">
+                    <img src="assets/images/spec02.jpg" alt="Opis spektaklu 2">
+                    <p class="spektakl-title">Zdrada Pablo Amadora</p>
+                    <p class="spektakl-description">
+                       Błyskotliwa komedia pełna wartkich dialogów, zwrotów akcji i niespodziewanych puent. Bawić się na niej będzie zarówno miłośnik dowcipów sytuacyjnych, jak i poszukiwacz inteligentnego humoru opartego na żartobliwym wyłapywaniu słabości ludzkiej natury.
+                       <br>Jednak nie samym śmiechem człowiek żyje. Sztuka porusza ważne dla wszystkich tematy zmian kulturowych, spowodowanych rozwojem nowoczesnych technologii, a co za tym idzie – gubienia się lub odnajdywania w tym „nowym” świecie jego mieszkańców. Jak nigdy wcześniej, prawda i fałsz stają się trudne do rozróżnienia, a można nawet zaryzykować stwierdzenie, że trudne do zdefiniowania.
+<br>
+Scenariusz i reżyseria: Romain Włodkowski
+                    </p>
+                </div>
+                <div class="spektakl-item">
+                    <img src="assets/images/spec03.jpg" alt="Opis spektaklu 3">
+                    <p class="spektakl-title">Zamysł pana P.</p>
+                    <p class="spektakl-description">Groteska mówiąca o uniwersalnych mechanizmach władzy i jej wpływie na ludzi pozostających w, jak i poza jej strukturą.<br>
+Główny bohater – Tomasz – otrzymuje absurdalną propozycję pracy w rządowej instytucji, którą zalicza do kategorii dowcipnych nieporozumień. Szybko się jednak okazuje, że nie jest to żart, a przedstawiciele tajemniczego resortu wzbudzają grozę. Odmowa wydaje się niebezpieczna, zgoda jeszcze bardziej. Z biegiem czasu coraz trudniej jest znaleźć odpowiedzi na pytania: kto stoi za tą propozycją i dlaczego właśnie jego wybrano? Jak wyrwać się z potrzasku? Co to wszystko znaczy i kto podejmuje ostateczne decyzje? Okazuje się, że nie tylko on, ale i pozostali uczestnicy tej układanki czują się zagubieni.
+Rozwój wypadków wpływa na życie osobiste Tomasza i doprowadza do refleksji na temat kondycji ludzkiej egzystencji.
+<br>
+I nagroda Wieżowisko 2017
+<br>
+Scenariusz i reżyseria: Romain Włodkowski
+</p>
+                </div>
+                 <div class="spektakl-item">
+                    <img src="assets/images/spec04.jpg" alt="Opis spektaklu 4">
+                    <p class="spektakl-title">Call Center</p>
+                    <p class="spektakl-description">Call Center to komediodramat utrzymany w klimacie groteski. Główny bohater - Piotr - pracujący w tytułowej instytucji, próbuje powstać ze swojego krzesła i rozpocząć "prawdziwe życie". Dodatkowymi impulsami do zmiany jest obiecująca relacja z tajemniczą klientką oraz odnowienie znajomości z kolegą ze szkolnej ławy - jak się okazuje - znanym podróżnikiem. Czy Piotrowi uda się powstać, pomimo nieustannej kontroli ze strony surowej szefowej?<br>
+<i>"To komediodramat z pogrążonym w marazmie anonimowym, przekonującym "everymanem" na pierwszym planie, konsekwentnie, za pomocą ascetycznych środków, prowadzony przez reżysera Romana Włodkowskiego od początku do końca".</i>  Łukasz Rudziński, Trojmiasto.pl
+<br>
+Scenariusz i reżyseria: Romain Włodkowski</p>
+                </div>
+                <div class="spektakl-item">
+                    <img src="assets/images/spec05.jpg" alt="Opis spektaklu 5">
+                    <p class="spektakl-title">Moneta z dziurką</p>
+                    <p class="spektakl-description">Knajpka na uboczu staje się miejscem niezwykłej intrygi. Wydarzenia wymykają się spod kontroli, emocje sięgają zenitu a życie bohaterów ulega niespodziewanej przemianie. "Moneta z dziurką" to kameralna jednoaktówka opowiadająca o tym, jak łatwo ulec złudzeniom i do czego doprowadzić może ludzka pożądliwość.
+Spektakl dla dorosłych.<br>
+Sztuka nagrodzona Grand Prix Wieżowisko 2015
+<br>
+Scenariusz i reżyseria: Romain Włodkowski</p>
+                </div>
+                <div class="spektakl-item">
+                    <img src="assets/images/spec06.jpg" alt="Opis spektaklu 6">
+                    <p class="spektakl-title">Urodziny księcia - bajka</p>
+                   <p class="spektakl-description">
+Pełna przygód podróż księżniczki Asteris na urodziny księcia Trabanta. Po drodze spotyka najszybszego na świecei Zająca, Misia, który zje każdą ilość miodu i nie tylko oraz zapracowaną Myszkę. Choć Asteris dociera do księcia z pustą torbą, wszystko końćzy się szczęśliwie.
+<br>Scenariusz i reżyseria: Romain Włodkowski
+</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- O NAS Section (Previously INFO) -->
+    <section id="o-nas">
+        <div class="container">
+            <h2>O NAS</h2>
+            <div class="two-col-container">
+                <div class="image-col">
+                    <img src="assets/images/o-nas-image.jpg" alt="Opis zdjęcia o nas">
+                </div>
+                <div class="text-col text-box">
+                    <p>3Arts działa od 2013 roku, kiedy to grupa entuzjastów sztuk wizualnych z Trójmiasta postanowiła założyć niezależny teatr. Od tego czasu Teatr 3Arts realizował przedstawienia dla dorosłych i dzieci, z których wiele zostało nagrodzonych na przeglądach teatralnych. Cieszą się one dużą popularnością na deskach, nie tylko trójmiejskich scen, zyskując przychylność widzów i krytyki.
+Teatr związany jest z takimi trójmiejskimi instytucjami jak: Dom Zarazy w Gdańsku, Gdyńskie Centrum Kultury, Konsulat Kultury w Gdyni, Oliwski Ratusz Kultury.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- KONTAKT Section -->
+    <section id="kontakt">
+        <div class="container kontakt-container">
+            <h2>KONTAKT</h2>
+            <div class="address-info text-box">
+                 <p>
+                    ul. Grenadierów 2, 81-585 Gdynia<br>
+e-mail: 3arts@akwila.pl<br>
+tel. 691 170 002<br>
+© Akwila<br>
+
+<div class="ml-embedded" data-form="EZnlUE"></div>
+
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- JavaScript for Hamburger Menu Toggle -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const hamburger = document.querySelector('.hamburger');
+            const navMenu = document.querySelector('.nav-menu');
+
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+
+            // Close menu when clicking a link
+            navMenu.querySelectorAll('a').forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                });
+            });
+        });
+    </script>
+</body>
+</html>
